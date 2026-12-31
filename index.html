@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Space</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <h2>my space.</h2>
+        <p class="subtitle">YOUR PERSONAL SPACE</p>
+
+        <nav>
+            <a class="active" href="#home">⌂ &nbsp; Dashboard</a>
+            <a href="#calendar">▦ &nbsp; Tamil Calendar</a>
+            <a href="#finance">₹ &nbsp; Money Manager</a>
+            <a href="#focus">◷ &nbsp; Screen Time</a>
+            <a href="#travel">✈ &nbsp; Travel Journal</a>
+            <a href="#notes">✎ &nbsp; Daily Notes</a>
+            <a href="#exams">▤ &nbsp; Exam Planner</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Made for your everyday life ♡</p>
+        </div>
+    </aside>
+
+    <main class="main-content" id="home">
+
+        <header>
+            <div>
+                <p class="date" id="today"></p>
+                <h1>Hello, welcome back! ♡</h1>
+                <p class="welcome">A little space to organise your life.</p>
+            </div>
+            <div class="profile">H</div>
+        </header>
+
+        <section class="quote">
+            <p>✧ A new day, a new beginning.</p>
+            <span>Make today count, at your own pace.</span>
+        </section>
+
+        <h2 class="section-title">Your personal space</h2>
+
+        <section class="cards">
+
+            <a href="#calendar" class="card">
+                <span class="emoji">🗓️</span>
+                <h3>Tamil Calendar</h3>
+                <p>Dates, festivals & special days.</p>
+                <span class="open">Explore →</span>
+            </a>
+
+            <a href="#finance" class="card">
+                <span class="emoji">💰</span>
+                <h3>Money Manager</h3>
+                <p>Track your savings & expenses.</p>
+                <span class="open">Explore →</span>
+            </a>
+
+            <a href="#focus" class="card">
+                <span class="emoji">⏳</span>
+                <h3>Screen & Focus</h3>
+                <p>Manage your screen and focus time.</p>
+                <span class="open">Explore →</span>
+            </a>
+
+            <a href="#travel" class="card">
+                <span class="emoji">🌍</span>
+                <h3>Travel Journal</h3>
+                <p>Remember the places you visit.</p>
+                <span class="open">Explore →</span>
+            </a>
+
+            <a href="#notes" class="card">
+                <span class="emoji">📝</span>
+                <h3>Daily Notes</h3>
+                <p>Your thoughts, ideas & memories.</p>
+                <span class="open">Explore →</span>
+            </a>
+
+            <a href="#exams" class="card">
+                <span class="emoji">📚</span>
+                <h3>Exam Planner</h3>
+                <p>Organise exams and study progress.</p>
+                <span class="open">Explore →</span>
+            </a>
+
+        </section>
+
+<section class="money-section" id="finance">
+
+    <h2>Money Manager 💰</h2>
+    <p class="money-subtitle">Keep track of your little savings.</p>
+
+    <div class="budget-box">
+        <label>Weekly allowance (₹)</label>
+        <div class="budget-input">
+            <input type="number" id="allowance" value="1000" min="0">
+            <button onclick="saveAllowance()">Save Budget</button>
+        </div>
+    </div>
+
+    <div class="money-cards">
+
+        <div class="money-card">
+            <p>Weekly Allowance</p>
+            <h2 id="totalBudget">₹1,000</h2>
+        </div>
+
+        <div class="money-card">
+            <p>Total Spent</p>
+            <h2 id="totalSpent">₹0</h2>
+        </div>
+
+        <div class="money-card">
+            <p>Remaining Money</p>
+            <h2 id="remaining">₹1,000</h2>
+        </div>
+
+    </div>
+
+    <div class="expense-form">
+        <h3>Add an Expense</h3>
+
+        <form id="expenseForm">
+
+            <label>What did you spend on?</label>
+            <input type="text" id="expenseReason"
+                   placeholder="Example: Snacks, Travel..." required>
+
+            <label>Amount (₹)</label>
+            <input type="number" id="expenseAmount"
+                   placeholder="Enter amount" min="0.01"
+                   step="0.01" required>
+
+            <label>Date</label>
+            <input type="date" id="expenseDate" required>
+
+            <button type="submit">+ Add Expense</button>
+
+        </form>
+    </div>
+
+    <div class="expense-history">
+        <h3>This Week's Expenses</h3>
+        <div id="expenseList">
+            <p>No expenses added yet.</p>
+        </div>
+    </div>
+
+</section>
+
+<!-- Daily Notes -->
+
+<section class="notes-section" id="notes">
+
+    <h2>Daily Notes 📝</h2>
+    <p class="notes-subtitle">
+        Your little corner for thoughts and memories.
+    </p>
+
+    <div class="notes-editor">
+
+        <h3>Write something today ♡</h3>
+
+        <input
+            type="text"
+            id="noteTitle"
+            placeholder="Give your note a title..."
+        >
+
+        <textarea
+            id="noteContent"
+            placeholder="Start writing your thoughts here..."
+            rows="6"
+        ></textarea>
+
+        <button id="saveNoteBtn" onclick="saveNote()">
+            + Save Note
+        </button>
+
+        <button id="cancelEditBtn" onclick="cancelEdit()" hidden>
+            Cancel Edit
+        </button>
+
+    </div>
+
+    <div class="notes-history">
+
+        <div class="notes-heading">
+            <h3>Your Notes</h3>
+            <input
+                type="search"
+                id="searchNotes"
+                placeholder="Search notes..."
+            >
+        </div>
+
+        <div id="notesList">
+            <p>No notes yet. Start writing! ♡</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Tamil Calendar -->
+<section class="calendar-section" id="calendar">
+    <h2>தமிழ் காலண்டர் 📅</h2>
+    <p class="calendar-subtitle">
+        Explore Tamil dates, special days and festivals.
+    </p>
+
+    <div class="calendar-card">
+        <h3>Today's Date</h3>
+
+        <div class="calendar-date">
+            <p id="englishDate">English Date</p>
+            <h2 id="tamilDate">தமிழ் தேதி</h2>
+            <p id="tamilMonth">தமிழ் மாதம்</p>
+        </div>
+
+        <div class="calendar-details">
+            <div>
+                <span>🌕</span>
+                <p>Pournami</p>
+            </div>
+            <div>
+                <span>🌑</span>
+                <p>Amavasai</p>
+            </div>
+            <div>
+                <span>🪔</span>
+                <p>Festivals</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="special-days">
+        <h3>Special Days</h3>
+        <ul id="specialDaysList">
+            <li>Special days will appear here.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- Exam & Study Planner -->
+<section class="exam-section" id="exams">
+    <h2>Exam & Study Planner 📚</h2>
+    <p class="exam-subtitle">
+        Plan your studies and keep track of your exams.
+    </p>
+
+    <div class="exam-form">
+        <h3>Add an Exam</h3>
+
+        <input type="text" id="examName"
+            placeholder="Exam name">
+
+        <input type="text" id="examSubject"
+            placeholder="Subject name">
+
+        <label for="examDate">Exam Date</label>
+        <input type="date" id="examDate">
+
+        <textarea id="examTopics"
+            placeholder="Enter syllabus or topics (one per line)"
+            rows="5"></textarea>
+
+        <button onclick="addExam()">+ Add Exam</button>
+    </div>
+
+    <div class="exam-list">
+        <h3>Upcoming Exams</h3>
+        <div id="examList">
+            <p>No exams added yet.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Screen Time & Focus Tracker -->
+<section class="focus-section" id="focus">
+    <h2>Screen Time & Focus ⏱️</h2>
+    <p class="focus-subtitle">
+        Understand your screen time and make time for focus.
+    </p>
+
+    <div class="screen-time-card">
+        <h3>Daily Screen Time</h3>
+
+        <div class="screen-total">
+            <h2 id="totalScreenTime">0 min</h2>
+            <p>Total recorded usage</p>
+        </div>
+
+        <div class="app-usage-list" id="appUsageList">
+            <p>No usage recorded yet.</p>
+        </div>
+    </div>
+
+    <div class="usage-form">
+        <h3>Add App Usage</h3>
+
+        <input type="text" id="appName"
+            placeholder="App name (YouTube, Instagram...)">
+
+        <input type="number" id="appMinutes"
+            placeholder="Usage in minutes" min="1">
+
+        <button onclick="addAppUsage()">+ Add Usage</button>
+    </div>
+
+    <div class="focus-timer-card">
+        <h3>Focus Timer 🎯</h3>
+
+        <input type="number" id="focusMinutes"
+            value="25" min="1" max="180">
+
+        <div id="timerDisplay">25:00</div>
+
+        <button onclick="startFocusTimer()">Start</button>
+        <button onclick="pauseFocusTimer()">Pause</button>
+        <button onclick="resetFocusTimer()">Reset</button>
+    </div>
+</section>
+
+<!-- Travel Tracker -->
+<section class="travel-section" id="travel">
+    <h2>Travel Tracker ✈️</h2>
+    <p class="travel-subtitle">
+        Keep your journeys and memories in one place.
+    </p>
+
+    <div class="travel-form">
+        <h3>Add a Journey</h3>
+
+        <input type="text" id="travelFrom"
+            placeholder="From location">
+
+        <input type="text" id="travelTo"
+            placeholder="To location">
+
+        <label for="travelDate">Travel Date</label>
+        <input type="date" id="travelDate">
+
+        <input type="text" id="travelPurpose"
+            placeholder="Purpose of travel">
+
+        <label for="travelMode">Travel Mode</label>
+        <select id="travelMode">
+            <option value="">Select transport</option>
+            <option>Bus</option>
+            <option>Train</option>
+            <option>Car</option>
+            <option>Flight</option>
+            <option>Bike</option>
+            <option>Other</option>
+        </select>
+
+        <textarea id="travelMemory"
+            placeholder="Write your travel memories..."
+            rows="4"></textarea>
+
+        <label for="travelPhoto">Add a Photo</label>
+        <input type="file" id="travelPhoto" accept="image/*">
+
+        <button onclick="addTravel()">+ Save Journey</button>
+    </div>
+
+    <div class="travel-history">
+        <h3>My Travel Memories 🧳</h3>
+        <div id="travelList">
+            <p>No journeys added yet.</p>
+        </div>
+    </div>
+</section>
+
+
+        <footer>
+            <p>Created with love, just for yourself ♡</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
